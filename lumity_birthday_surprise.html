@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sweetpotato 💜💚</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; overflow:hidden;
+    font-family:Georgia,serif; color:#fff;
+    background:radial-gradient(circle at 50% 25%,#5c3d82 0,#241b43 42%,#0d1025 100%);
+  }
+  .stars{position:fixed;inset:0;pointer-events:none}
+  .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.8;animation:twinkle 2.5s infinite}
+  @keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
+  .moon{
+    position:absolute; width:170px;height:170px;border-radius:50%;
+    background:#e9e5ff; right:-45px; top:-45px;
+    box-shadow:0 0 45px #c8baff;
+  }
+  .moon:after{
+    content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+    background:#514078;left:-25px;top:20px;
+  }
+  .screen{
+    min-height:100vh;display:none;align-items:center;justify-content:center;
+    padding:28px;text-align:center;position:relative;
+  }
+  .screen.active{display:flex}
+  .card{
+    width:min(560px,100%);padding:34px 25px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(17,16,40,.72);backdrop-filter:blur(10px);
+    border-radius:28px;box-shadow:0 20px 70px rgba(0,0,0,.35);
+  }
+  h1{font-size:clamp(38px,9vw,64px);margin:8px 0 12px}
+  h2{font-size:32px;margin:5px 0 18px}
+  p{font-size:19px;line-height:1.65}
+  .lumity{font-size:50px;letter-spacing:8px}
+  button{
+    border:0;border-radius:999px;padding:14px 24px;margin-top:18px;
+    font-size:17px;font-weight:bold;cursor:pointer;color:#fff;
+    background:linear-gradient(90deg,#7752a8,#4f8d78);
+    box-shadow:0 8px 25px rgba(92,72,150,.4);
+  }
+  button:active{transform:scale(.97)}
+  .tiny{font-size:14px;opacity:.7;margin-top:22px}
+  .reveal{
+    min-height:110px;display:flex;align-items:center;justify-content:center;
+    padding:18px;border-radius:20px;background:rgba(255,255,255,.07);
+    margin-top:18px;font-size:20px;line-height:1.5;
+  }
+  .hearts{font-size:34px;margin:12px 0}
+  .final{font-size:23px;line-height:1.7}
+  .purple{color:#d7c5ff}.green{color:#b9f1d7}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="moon"></div>
+
+<section class="screen active" id="s1">
+  <div class="card">
+    <div class="lumity">☾ ✦ ☀</div>
+    <h1>Hey, sweetpotato 💜</h1>
+    <p>Someone left a little surprise for you...</p>
+    <button onclick="go(2)">Open the portal ✨</button>
+    <div class="tiny">a tiny Lumity-inspired birthday surprise</div>
+  </div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="card">
+    <div class="hearts">💜 ✦ 💚</div>
+    <h2>Welcome to the Boiling Isles</h2>
+    <p>Okay... maybe not the actual Boiling Isles 😭<br>
+    But I wanted to make you a tiny place that is just for you.</p>
+    <button onclick="go(3)">Keep going →</button>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="card">
+    <h2>Little things 💌</h2>
+    <p>Tap each one. I promise there are no jumpscares.</p>
+    <button onclick="reveal(0)">🌙</button>
+    <button onclick="reveal(1)">🌸</button>
+    <button onclick="reveal(2)">✨</button>
+    <div class="reveal" id="reveal">Choose a little star...</div>
+    <button onclick="go(4)">One more thing →</button>
+  </div>
+</section>
+
+<section class="screen" id="s4">
+  <div class="card">
+    <div class="lumity">💜 💚</div>
+    <h2>For you</h2>
+    <p class="final">
+      Happy birthday, my sweetpotato. 🥹<br><br>
+      I hope this year gives you countless reasons to smile,
+      people who make you feel loved, and little moments that
+      become your favorite memories.
+      <br><br>
+      You deserve all the good things coming your way.
+      <br><br>
+      <span class="purple">Stay magical.</span>
+      <span class="green">Always. ✨</span>
+    </p>
+    <button onclick="go(5)">There is still one last thing...</button>
+  </div>
+</section>
+
+<section class="screen" id="s5">
+  <div class="card">
+    <div class="lumity">🌙 ✦ 🌸</div>
+    <h1>Happy Birthday! 🎂</h1>
+    <p class="final">From someone who thinks you're pretty darn special. 💜💚</p>
+    <div class="hearts">♡ ✦ ♡ ✦ ♡</div>
+    <button onclick="location.reload()">Read it again ↻</button>
+  </div>
+</section>
+
+<script>
+const messages=[
+  "Even on ordinary days, you somehow make things feel a little brighter. 💜",
+  "You deserve kindness, patience, laughter, and people who genuinely appreciate you. 💚",
+  "If life gets chaotic, remember: you are still someone's favorite little star. ✨"
+];
+function go(n){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+function reveal(i){document.getElementById('reveal').textContent=messages[i]}
+for(let i=0;i<70;i++){
+  const s=document.createElement('span'); s.className='star';
+  s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*2.5)+'s';
+  document.getElementById('stars').appendChild(s);
+}
+</script>
+</body>
+</html>
